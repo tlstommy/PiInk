@@ -47,9 +47,14 @@ PiInk runs as a systemd service. You can check it with `sudo systemctl status pi
 
 
 
+The switch at the top of the controls picks between **Single** mode (one image stays on the frame) and **Album** mode (the frame cycles through a set of images).
+
 ### Uploading an image
-Use the WebUI to upload an image to the PiInk via a file upload or an image link.
+In Single mode, use the WebUI to upload an image to the PiInk via a file upload or an image link. Uploading a single image switches the frame to Single mode.
 **If you ever are unable to access the WebUI, press the `A` button on the back of the PiInk and an info screen will pop up.**
+
+### Album mode
+In Album mode, upload as many images as you like to the album; they are listed with a thumbnail and a delete button. The frame shows a random album image every `Photo Interval` minutes (set in the PiInk Album Settings, default 30), and `Shuffle Album` switches to another one right away.
 
 ### Uploading an image via cURL
 Images can be uploaded to the frame over the command line by using cURL.
