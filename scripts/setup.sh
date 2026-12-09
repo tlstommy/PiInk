@@ -39,6 +39,13 @@ show_loader() {
 }
 
 
+# apt-get that waits for the package lock (a fresh Pi is often running updates in the background)
+# and never stops to ask questions (it runs behind a spinner)
+apt_get() {
+  sudo env DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=600 "$@"
+}
+
+
 #status print functions-------
 print_header()		{ echo -e "${bold}${underline}$1${normal}"; }
 print_standout()	{ echo -e "${standout}$1${normal}"; }
@@ -67,8 +74,9 @@ enable_interfaces(){
     grep -q "^dtparam=spi=on" "$configFile" || echo "dtparam=spi=on" | sudo tee -a "$configFile" > /dev/null
   fi
   # The Inky library drives the chip select pin itself, so the kernel must not claim it (only add it once)
+  # ([all] makes sure it doesn't end up inside a model specific section like [cm5])
   if [ -f "$configFile" ] && ! grep -q "^dtoverlay=spi0-0cs" "$configFile"; then
-    echo "dtoverlay=spi0-0cs" | sudo tee -a "$configFile" > /dev/null
+    printf "\n[all]\ndtoverlay=spi0-0cs\n" | sudo tee -a "$configFile" > /dev/null
   fi
   print_success "SPI Interface has been enabled."
 
@@ -93,6 +101,13 @@ fi
 currentWorkingDir="$(dirname "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")")"
 cd "$currentWorkingDir" || exit 1
 piinkUser="$(id -un)"
+
+# PiInk runs as this user, so it needs to own its folder (e.g. not cloned with sudo)
+if [ ! -w "$currentWorkingDir" ]; then
+  echo -e "\n[ERROR]: $(print_error "$piinkUser can't write to $currentWorkingDir. Fix it with: sudo chown -R $piinkUser: \"$currentWorkingDir\"\n")"
+  exit 1
+fi
+
 installLog="$currentWorkingDir/piink-install-log.txt"
 : > "$installLog"
 
@@ -139,6 +154,10 @@ if ! sudo -v; then
   print_error "This installer needs sudo access."
   exit 1
 fi
+# keep sudo from timing out during long steps (pip can take a long time on a Pi Zero)
+( while kill -0 "$$" 2>/dev/null; do sudo -n true 2>/dev/null; sleep 60; done ) &
+sudoKeepAlive=$!
+trap 'kill "$sudoKeepAlive" 2>/dev/null' EXIT
 
 # Get the ip
 ipAddress=$(hostname -I | cut -d ' ' -f 1)
@@ -148,11 +167,14 @@ enable_interfaces
 
 #system packages-------
 print_header  "Installing system packages..."
-sudo apt-get update >> "$installLog" 2>&1 &
+apt_get update >> "$installLog" 2>&1 &
 show_loader "   [1/2] Updating package lists. "
+if [ $? -ne 0 ]; then
+  print_warn "   Could not update the package lists (no internet?), trying to install anyway..."
+fi
 
 # numpy/pillow come from apt so they don't have to be compiled on the Pi
-sudo apt-get install -y python3 python3-pip python3-venv python3-dev python3-numpy python3-pil \
+apt_get install -y python3 python3-pip python3-venv python3-dev python3-numpy python3-pil \
   sysvbanner fonts-freefont-ttf lsof avahi-daemon >> "$installLog" 2>&1 &
 show_loader "   [2/2] Installing packages.    "
 if [ $? -ne 0 ]; then
@@ -161,12 +183,12 @@ if [ $? -ne 0 ]; then
 fi
 
 # rpi-lgpio is a drop-in RPi.GPIO replacement that works on newer kernels (and the Pi 5)
-sudo apt-get install -y python3-rpi-lgpio >> "$installLog" 2>&1 || sudo apt-get install -y python3-rpi.gpio >> "$installLog" 2>&1
+apt_get install -y python3-rpi-lgpio >> "$installLog" 2>&1 || apt_get install -y python3-rpi.gpio >> "$installLog" 2>&1
 
 # prebuilt packages and a compiler so pip doesn't fail on modules it has to build from source,
 # installed one at a time since not every package exists on every OS release
 for pkg in python3-spidev python3-smbus2 build-essential; do
-  sudo apt-get install -y "$pkg" >> "$installLog" 2>&1 || echo "Optional package $pkg not available, skipping." >> "$installLog"
+  apt_get install -y "$pkg" >> "$installLog" 2>&1 || echo "Optional package $pkg not available, skipping." >> "$installLog"
 done
 
 print_success "Installed!\n"
