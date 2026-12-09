@@ -25,16 +25,18 @@
 
 # Installation
 
-To install, clone the repository, run the install script, and follow the on-screen instructions:
+To install, clone the repository, run the install script as your normal user (it will ask for your password when it needs sudo), and follow the on-screen instructions:
 
 ```bash
 git clone https://github.com/tlstommy/PiInk.git
 cd PiInk
-sudo bash install.sh
+bash install.sh
 
 ```
 
 Upon reboot, the PiInk program will start and be accessible on the web at the Raspberry Pi's IP address or at `piink.local`. 
+
+PiInk runs as a systemd service. You can check it with `sudo systemctl status piink`, restart it with `sudo systemctl restart piink`, and read its output in `piink-log.txt` inside the PiInk folder. The installer's own output is saved to `piink-install-log.txt`.
 
 
 # WebUI & PiInk Buttons
@@ -55,7 +57,15 @@ Images can be uploaded to the frame over the command line by using cURL.
 Here is an example command: `curl -X POST -F file=@image.png piink.local`
 
 ### Settings
-In the PiInk Settings, set options for the PiInk such as orientation or automatic image adjustment. Reboot or shut down PiInk from the power button in the top right.
+In the PiInk Settings, set options for the PiInk such as orientation or automatic image adjustment. Restart the PiInk service or shut down the Raspberry Pi from the power button in the top right.
+
+A few more options can be changed by editing `config/piink.json` in the PiInk folder, then restarting PiInk (`sudo systemctl restart piink`):
+
+| Option | Default | Description |
+| :--- | :---: | :--- |
+| `max_image_mb` | `50` | Largest image, in MB, that can be uploaded or downloaded from a link. `0` means no limit. |
+| `fallback_display` | `impression_5.7` | Display to use if PiInk can't detect the display automatically. One of `impression_4`, `impression_5.7`, `impression_7.3`, `spectra_4`, `spectra_7.3`, `spectra_13.3`. |
+| `port` | `80` | Port the web UI is served on. |
 
 There is a button labeled `Clear Ghosting` that can be pressed to cause the display to "scrub" the image to fix image ghosting issues.
 

@@ -10,27 +10,14 @@
     <!--FA CDN-->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <title>PiInk</title>
-    <meta charset="utf-8";>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
     
-    <nav class="navbar navbar-light m-2">
-        <div class="container-fluid">
-            <a class="navbar-brand mb-0" href=""><h2 style="color: #000000;">PiInk</h2></a>
-            <ul class="nav nav-pills">
-                <li class="nav-item">
-                    <a class="navbar-brand mb-0 btn btn-danger" href="https://twitter.com/XurTrack" type="button" data-bs-toggle="modal" data-bs-target="#powerModalCenter" style="color: #000000;">
-                        <i class="fa-sharp fa-solid fa-power-off fa-xl"></i>
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </nav> 
     <style>
         /*accordion svg*/
         .accordion-button::after {
             background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMjQgMTQuMTg3di00LjM3NGMtMi4xNDgtLjc2Ni0yLjcyNi0uODAyLTMuMDI3LTEuNTI5LS4zMDMtLjcyOS4wODMtMS4xNjkgMS4wNTktMy4yMjNsLTMuMDkzLTMuMDkzYy0yLjAyNi45NjMtMi40ODggMS4zNjQtMy4yMjQgMS4wNTktLjcyNy0uMzAyLS43NjgtLjg4OS0xLjUyNy0zLjAyN2gtNC4zNzVjLS43NjQgMi4xNDQtLjggMi43MjUtMS41MjkgMy4wMjctLjc1Mi4zMTMtMS4yMDMtLjEtMy4yMjMtMS4wNTlsLTMuMDkzIDMuMDkzYy45NzcgMi4wNTUgMS4zNjIgMi40OTMgMS4wNTkgMy4yMjQtLjMwMi43MjctLjg4MS43NjQtMy4wMjcgMS41Mjh2NC4zNzVjMi4xMzkuNzYgMi43MjUuOCAzLjAyNyAxLjUyOC4zMDQuNzM0LS4wODEgMS4xNjctMS4wNTkgMy4yMjNsMy4wOTMgMy4wOTNjMS45OTktLjk1IDIuNDctMS4zNzMgMy4yMjMtMS4wNTkuNzI4LjMwMi43NjQuODggMS41MjkgMy4wMjdoNC4zNzRjLjc1OC0yLjEzMS43OTktMi43MjMgMS41MzctMy4wMzEuNzQ1LS4zMDggMS4xODYuMDk5IDMuMjE1IDEuMDYybDMuMDkzLTMuMDkzYy0uOTc1LTIuMDUtMS4zNjItMi40OTItMS4wNTktMy4yMjMuMy0uNzI2Ljg4LS43NjMgMy4wMjctMS41Mjh6bS00Ljg3NS43NjRjLS41NzcgMS4zOTQtLjA2OCAyLjQ1OC40ODggMy41NzhsLTEuMDg0IDEuMDg0Yy0xLjA5My0uNTQzLTIuMTYxLTEuMDc2LTMuNTczLS40OS0xLjM5Ni41ODEtMS43OSAxLjY5My0yLjE4OCAyLjg3N2gtMS41MzRjLS4zOTgtMS4xODUtLjc5MS0yLjI5Ny0yLjE4My0yLjg3NS0xLjQxOS0uNTg4LTIuNTA3LS4wNDUtMy41NzkuNDg4bC0xLjA4My0xLjA4NGMuNTU3LTEuMTE4IDEuMDY2LTIuMTguNDg3LTMuNTgtLjU3OS0xLjM5MS0xLjY5MS0xLjc4NC0yLjg3Ni0yLjE4MnYtMS41MzNjMS4xODUtLjM5OCAyLjI5Ny0uNzkxIDIuODc1LTIuMTg0LjU3OC0xLjM5NC4wNjgtMi40NTktLjQ4OC0zLjU3OWwxLjA4NC0xLjA4NGMxLjA4Mi41MzggMi4xNjIgMS4wNzcgMy41OC40ODggMS4zOTItLjU3NyAxLjc4NS0xLjY5IDIuMTgzLTIuODc1aDEuNTM0Yy4zOTggMS4xODUuNzkyIDIuMjk3IDIuMTg0IDIuODc1IDEuNDE5LjU4OCAyLjUwNi4wNDUgMy41NzktLjQ4OGwxLjA4NCAxLjA4NGMtLjU1NiAxLjEyMS0xLjA2NSAyLjE4Ny0uNDg4IDMuNTguNTc3IDEuMzkxIDEuNjg5IDEuNzg0IDIuODc1IDIuMTgzdjEuNTM0Yy0xLjE4OC4zOTgtMi4zMDIuNzkxLTIuODc3IDIuMTgzem0tNy4xMjUtNS45NTFjMS42NTQgMCAzIDEuMzQ2IDMgM3MtMS4zNDYgMy0zIDMtMy0xLjM0Ni0zLTMgMS4zNDYtMyAzLTN6bTAtMmMtMi43NjIgMC01IDIuMjM4LTUgNXMyLjIzOCA1IDUgNSA1LTIuMjM4IDUtNS0yLjIzOC01LTUtNXoiLz48L3N2Zz4=");
             animation: rotateClockwise 5s 1;
-            transform: translateZ(0), scale(1.3);
+            transform: translateZ(0) scale(1.3);
         }
         @keyframes rotateClockwise{
             0% {
@@ -64,12 +51,24 @@
     </style>
 </head>
 <body>
+    <nav class="navbar navbar-light m-2">
+        <div class="container-fluid">
+            <a class="navbar-brand mb-0" href=""><h2 style="color: #000000;">PiInk</h2></a>
+            <ul class="nav nav-pills">
+                <li class="nav-item">
+                    <a class="navbar-brand mb-0 btn btn-danger" href="#" type="button" data-bs-toggle="modal" data-bs-target="#powerModalCenter" style="color: #000000;">
+                        <i class="fa-sharp fa-solid fa-power-off fa-xl"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
     <br>
     {% block content %}
     <div class="container">
-        {% for message in get_flashed_messages() %}
-        <div class="alert alert-danger ">
-            <button type="button" class="close" data-bs-dismiss="alert">&times;</button>
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="alert {{ 'alert-info' if category == 'info' else 'alert-danger' }} alert-dismissible">
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             <b style="color: #000000;">{{ message }}</b>
         </div>
         {% endfor %}
@@ -291,13 +290,13 @@
                     
                     <!-- File upload zone -->
                     <div class="mb-3" style="width: 85%;padding-left: 15%;">
-                        <label for="fileUpload" class="form-label">
+                        <label for="albumFileUpload" class="form-label">
                             <h4>
                                 <i class="bi bi-file-earmark-image-fill"></i>
                                 Upload Images
                             </h4>
                         </label>
-                        <input class="form-control" type="file" name="file" id="fileUpload" multiple>
+                        <input class="form-control" type="file" name="file" id="albumFileUpload" multiple>
                     </div>
                     <br>
 
@@ -320,7 +319,7 @@
                     
 
                     <script>
-                        document.getElementById('fileUpload').addEventListener('change', function() {
+                        document.getElementById('albumFileUpload').addEventListener('change', function() {
                             var fileList = document.getElementById('fileList');
                             fileList.innerHTML = ''; //clear file list
                     
@@ -354,7 +353,18 @@
                                 delButton.innerHTML = '<i class="bi bi-trash"></i>';
                                 delButton.setAttribute('aria-label', 'Delete ' + file.name);
                                 
+                                //a plain button, a submit button would submit the whole album form
+                                delButton.type = 'button';
                                 delButton.onclick = function() {
+                                    //remove this file from the files that will be uploaded
+                                    var input = document.getElementById('albumFileUpload');
+                                    var remaining = new DataTransfer();
+                                    Array.from(input.files).forEach(function(f) {
+                                        if (f !== file) {
+                                            remaining.items.add(f);
+                                        }
+                                    });
+                                    input.files = remaining.files;
 
                                     // Remove this file from the list
                                     fileList.removeChild(li);
@@ -383,14 +393,14 @@
                     
 
                     <br>
-                    <div class="accordion" id="settings-accordion">
+                    <div class="accordion" id="album-settings-accordion">
                         <div class="accordion-item">
-                            <h2 class="accordion-header" id="settingsAccordion" >
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne" style="background-color: #FFFFFF;">
+                            <h2 class="accordion-header" id="albumSettingsAccordion" >
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#albumCollapse" aria-expanded="false" aria-controls="albumCollapse" style="background-color: #FFFFFF;">
                                     <b style="color:#000000">PiInk Album Settings</b>
                                 </button>
                             </h2>
-                            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="settings-accordion" data-bs-parent="#settings-accordion">
+                            <div id="albumCollapse" class="accordion-collapse collapse" aria-labelledby="albumSettingsAccordion" data-bs-parent="#album-settings-accordion">
                                 <div class="accordion-body">
                                     <div class="panel-body">
                                         <div class="row">
@@ -402,28 +412,28 @@
                                                     </tr>
                                                     <tr>
                                                         <td>
-                                                            <input class="form-check-input" type="radio" id="frame_orientation_vertical" name="frame_orientation" value="Vertical Orientation" {{ verticalOrientationRadioCheck }}>
-                                                            <label class="form-check-label" for="frame_orientation_vertical">
+                                                            <input class="form-check-input" type="radio" id="album_frame_orientation_vertical" name="frame_orientation" value="Vertical Orientation" {{ verticalOrientationRadioCheck }}>
+                                                            <label class="form-check-label" for="album_frame_orientation_vertical">
                                                                 Portrait
                                                             </label>
                                                         </td>
                                                         <td>
                                                             <div class="form-check form-switch">
-                                                                <input class="form-check-input" type="checkbox" role="switch" id="preserveARSwitch" name="adjust_ar" value="true" {{ arSwitchCheck }}>
-                                                                <label class="form-check-label" for="preserveARSwitch">Adjust Aspect Ratio</label>
+                                                                <input class="form-check-input" type="checkbox" role="switch" id="albumPreserveARSwitch" name="adjust_ar" value="true" {{ arSwitchCheck }}>
+                                                                <label class="form-check-label" for="albumPreserveARSwitch">Adjust Aspect Ratio</label>
                                                             </div>
                                                         </td>
                                                     </tr>
                                                     <tr>
                                                         <td>
-                                                            <input class="form-check-input" type="radio" id="frame_orientation_horizontal" name="frame_orientation" value="Horizontal Orientation" {{ horizontalOrientationRadioCheck }}>
-                                                            <label class="form-check-label" for="frame_orientation_horizontal">
+                                                            <input class="form-check-input" type="radio" id="album_frame_orientation_horizontal" name="frame_orientation" value="Horizontal Orientation" {{ horizontalOrientationRadioCheck }}>
+                                                            <label class="form-check-label" for="album_frame_orientation_horizontal">
                                                                 Landscape
                                                             </label>
                                                         </td>
                                                         <td>
                                                             <div class="d-flex align-items-center">
-                                                                <button type="submit" name="submit" value="rotateImage" id="rotateButton" class="btn btn-primary" style="width: 100%;">
+                                                                <button type="submit" name="submit" value="rotateImage" id="albumRotateButton" class="btn btn-primary" style="width: 100%;">
                                                                     <i class="bi bi-arrow-clockwise"></i>
                                                                     &nbsp;Rotate Image
                                                                 </button>
@@ -444,7 +454,7 @@
                                                         </td>
                                                         <td>
                                                             <div class="d-flex align-items-center">
-                                                                <button type="submit" name="submit" value="clearGhost" id="ghostButton" class="btn btn-primary" style="width: 100%;">
+                                                                <button type="submit" name="submit" value="clearGhost" id="albumGhostButton" class="btn btn-primary" style="width: 100%;">
                                                                     Clear Ghosting
                                                                 </button>
                                                             </div>
@@ -484,7 +494,7 @@
                                 <table>
                                     <tr>
                                         <th style="padding: 10px;">
-                                            <input class="btn" type="submit" name="submit" value="Reboot" style="width: 100%;background-color: #ffba00;font-weight: bold;"></input>
+                                            <input class="btn" type="submit" name="submit" value="Restart PiInk" style="width: 100%;background-color: #ffba00;font-weight: bold;"></input>
                                         </th>
                                     </tr>
                                     <tr>
@@ -499,7 +509,7 @@
                 </div>
             </div>
         </div>
-    </from>
+    </form>
     <br><br><br><br>
 
     <!-- control mdoe hiding switch-->
@@ -529,6 +539,14 @@
             
             loadFileList();
 
+            // Enter in the photo interval field should save the settings, not upload (Upload is the form's first button)
+            document.getElementById('album_photo_interval').addEventListener('keydown', function(event) {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    document.querySelector('#album-form input[value="Save Settings"]').click();
+                }
+            });
+
             // Handle file upload
             document.getElementById('uploadButton').addEventListener('click', function(event) {
                 event.preventDefault();
@@ -539,7 +557,15 @@
                 }).then(response => response.json())
                 .then(data => {
                     console.log(data);
+                    if (data.error) {
+                        alert(data.error);
+                    }
+                    document.getElementById('albumFileUpload').value = '';
                     loadFileList(); // Reload the file list
+                })
+                .catch(error => {
+                    alert('Upload failed: ' + error);
+                    loadFileList();
                 });
             });
         });
@@ -570,15 +596,16 @@
                         
                         var fileThumbnail = document.createElement('img');
                         fileThumbnail.className = 'file-thumbnail';
-                        fileThumbnail.src = `/file-preview/${file}`
+                        fileThumbnail.src = '/file-preview/' + encodeURIComponent(file);
 
                         li.appendChild(fileThumbnail);
                         
 
                         var delButton = document.createElement('button');
                         delButton.className = 'btn btn-danger btn-sm';
+                        delButton.type = 'button';
                         delButton.textContent = 'Delete';
-                        delButton.onclick = function() {
+                        delButton.onclick = function(event) {
                             event.preventDefault();
                             fetch('/file/delete', { 
                                 method: 'POST',
@@ -602,7 +629,6 @@
         }
     </script>
 
-</body>
 <script>
 
     // Stop the form resubmission on page refresh
@@ -618,3 +644,5 @@
         </div>
     </footer>
 </div>
+</body>
+</html>

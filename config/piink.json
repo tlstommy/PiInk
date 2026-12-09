@@ -1,0 +1,5 @@
+{
+    "max_image_mb": 50,
+    "fallback_display": "impression_5.7",
+    "port": 80
+}

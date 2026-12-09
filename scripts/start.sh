@@ -1,44 +1,36 @@
 #!/bin/bash
 date
 
-#kill any existing procs
-pid=$(sudo netstat -tuln | grep ':80 ' | awk '{print $7}' | cut -d'/' -f1)
-if [[ -n "$pid" ]]; then
-    echo "Found process using port 80: PID $pid."
-    echo "Killing process $pid..."
-    sudo kill -9 "$pid" && echo "Process $pid killed." || echo "Failed to kill process $pid."
-else
-    echo "No process found using port 80!"
+# the PiInk folder is the parent of this script's folder
+currentDir="$(dirname "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")")"
+cd "$currentDir" || exit 1
+
+#check for the venv made by setup.sh
+pythonBin="$currentDir/.venv/bin/python"
+if [[ ! -x "$pythonBin" ]]; then
+  echo "[ERROR]: Can't find the virtual environment in $currentDir/.venv. Please run the PiInk installer (bash install.sh)."
+  exit 1
 fi
 
-#activate venv
-if [[ -d ".venv" ]]; then
-    source .venv/bin/activate
-    if [[ $? -ne 0 ]]; then
-        echo "[ERROR]: Cant activate venv: piinkenv."
-        exit 1
-    fi
-else
-    echo "[ERROR]: Cant find venv: piinkenv."
-    exit 1
+#port from config/piink.json (default 80)
+port=$("$pythonBin" -c 'import json,sys
+try:
+    print(int(json.load(open(sys.argv[1])).get("port", 80)))
+except Exception:
+    print(80)' "$currentDir/config/piink.json")
+
+#kill any existing PiInk webserver still using the port
+pid=""
+if command -v lsof >/dev/null 2>&1; then
+  pid=$(lsof -t -a -c python -i :"$port" -sTCP:LISTEN 2>/dev/null | head -n 1)
 fi
-
-currentDir=$(pwd)
-currentFolder=${PWD##*/} 
-
-#dir check
-if [ "$currentFolder" == "scripts" ]; then
-  cd ..
-  currentDir=$(pwd)
-fi
-
 
 if [[ -z $pid ]]; then
-  echo "No process found using port 80!"
+  echo "No process found using port $port!"
 else
-  echo "Found PID using port 80: $pid."
+  echo "Found PID using port $port: $pid."
   echo "Killing process $pid..."
-  if sudo kill -9 "$pid" >/dev/null 2>&1; then
+  if kill -9 "$pid" >/dev/null 2>&1; then
     echo "Process killed!"
   else
     echo "Failed to kill process $pid."
@@ -46,15 +38,4 @@ else
 fi
 
 echo "starting PiInk frame webserver!"
-if [[ -d ".venv" ]]; then
-  
-  if [[ $? -ne 0 ]]; then
-    echo "[ERROR]: Failed to activate the virtual environment. Please check that the venv is setup."
-    exit 1
-  fi
-  
-  python "$currentDir/src/webserver.py"
-else
-  echo "[ERROR]: Virtual environment 'piinkenv' not found. Please ensure the virtual environment is set up correctly."
-  exit 1
-fi
+exec "$pythonBin" "$currentDir/src/webserver.py"
